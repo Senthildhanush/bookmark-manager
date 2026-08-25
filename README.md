@@ -62,7 +62,7 @@ PostgreSQL does not need to be installed separately because it runs through Dock
 Clone the repository:
 
 ```bash
-git clone 
+git clone https://github.com/Senthildhanush/bookmark-manager.git
 cd bookmark-manager
 ```
 
@@ -138,6 +138,12 @@ Run the complete test suite:
 bun test
 ```
 
+Run TypeScript type checking:
+
+```bash
+bun run typecheck
+```
+
 The project contains:
 
 ### Unit Tests
@@ -151,6 +157,8 @@ The integration test uses GraphQL Yoga and the real PostgreSQL database running 
 It verifies that a folder and bookmark can be created and that a folder can subsequently return its nested bookmarks.
 
 This ensures that the GraphQL layer, resolvers, Prisma, and PostgreSQL work together correctly.
+
+The integration test uses the PostgreSQL database configured through `DATABASE_URL` and requires the Docker Compose PostgreSQL container to be running.
 
 ## GraphQL API
 
